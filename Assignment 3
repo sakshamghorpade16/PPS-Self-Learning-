@@ -1,0 +1,34 @@
+#include <stdio.h>
+int main() {
+ int rollNo;
+ char name[50];
+ char buffer[100];
+ /* Open the file in write mode */
+ FILE *file = fopen("student.txt", "w");
+ if (file == NULL) {
+ printf("Error opening file for writing!\n");
+ return 1;
+ }
+ /* Get student details */
+ printf("Enter Roll Number: ");
+ scanf("%d", &rollNo);
+ printf("Enter Name: ");
+ scanf("%49s", name);
+ /* Save the details in student.txt */
+ fprintf(file, "Roll Number: %d\nName: %s\n", rollNo, name);
+ fclose(file);
+ printf("\nData successfully written to student.txt!\n");
+ /* Reopen the file in read mode */
+ file = fopen("student.txt", "r");
+ if (file == NULL) {
+ printf("Error opening file for reading!\n");
+ return 1;
+ }
+ /* Read and display the saved details */
+ printf("\n--- Reading from student.txt ---\n");
+ while (fgets(buffer, sizeof(buffer), file) != NULL) {
+ printf("%s", buffer);
+ }
+ fclose(file);
+ return 0;
+ }
